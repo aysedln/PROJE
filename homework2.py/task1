@@ -1,0 +1,23 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# CSV dosyasını oku
+df = pd.read_csv('50_Startups.csv')
+  # Dosya adını gerektiği gibi değiştir
+
+# İlk 5 satırı kontrol et
+print(df.head())
+
+# Scatter plot çiz
+plt.figure(figsize=(10, 6))
+sns.scatterplot(data=df, x='R&D Spend', y='Profit', s=80)
+
+# Başlık ve eksenler
+plt.title('R&D Harcaması ile Kâr Arasındaki İlişki')
+plt.xlabel('R&D Spend')
+plt.ylabel('Profit')
+plt.grid(True)
+plt.tight_layout()
+plt.show()
+print(df[['R&D Spend', 'Profit']].corr())

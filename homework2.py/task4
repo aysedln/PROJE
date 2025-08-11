@@ -1,0 +1,24 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# CSV dosyasını oku
+df = pd.read_csv('50_Startups.csv')
+
+# Uzun formata dönüştür (boxplot için gerekli)
+df_melted = df.melt(value_vars=['R&D Spend', 'Administration', 'Marketing Spend'],
+                    var_name='Harcama Türü',
+                    value_name='Tutar ($)')
+
+# Boxplot çiz
+plt.figure(figsize=(8, 6))
+sns.boxplot(data=df_melted, x='Harcama Türü', y='Tutar ($)', palette='Set2')
+
+# Başlık ve etiketler
+plt.title('R&D, Yönetim ve Pazarlama Harcamalarının Dağılımı')
+plt.xlabel('Harcama Türü')
+plt.ylabel('Tutar ($)')
+plt.grid(axis='y', linestyle='--', alpha=0.5)
+plt.tight_layout()
+
+plt.show()

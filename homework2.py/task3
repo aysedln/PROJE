@@ -1,0 +1,25 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# CSV'yi oku
+df = pd.read_csv('50_Startups.csv')
+
+# Eyaletlere göre ortalama kârı grupla
+ortalama_kar = df.groupby('State')['Profit'].mean().reset_index()
+
+# Veriyi kontrol et (isteğe bağlı)
+print(ortalama_kar)
+
+# Bar chart oluştur
+plt.figure(figsize=(8, 5))
+sns.barplot(data=ortalama_kar, x='State', y='Profit', palette='pastel')
+
+# Başlık ve etiketler
+plt.title('Eyaletlere Göre Ortalama Kâr')
+plt.xlabel('Eyalet')
+plt.ylabel('Ortalama Kâr ($)')
+plt.tight_layout()
+plt.grid(axis='y', linestyle='--', alpha=0.6)
+
+plt.show()
